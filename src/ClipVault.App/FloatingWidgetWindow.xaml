@@ -8,57 +8,62 @@
 
     <Grid x:Name="RootGrid" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
         <Grid.RowDefinitions>
-            <RowDefinition Height="44" />
-            <RowDefinition Height="Auto" />
+            <RowDefinition Height="38" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- Custom Draggable Header -->
-        <Grid x:Name="DragHeader" Grid.Row="0" Padding="12,0,8,0" Background="{ThemeResource LayerFillColorDefaultBrush}">
+        <!-- Minimal Top Bar (draggable, no logo/name, compact search) -->
+        <Grid x:Name="DragHeader" Grid.Row="0" Padding="8,0,6,0" ColumnSpacing="6"
+              Background="{ThemeResource LayerFillColorDefaultBrush}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                <FontIcon Glyph="&#xE77F;" FontSize="15" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
-                <TextBlock Text="ClipVault" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" />
-            </StackPanel>
-
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
-                <ToggleButton x:Name="AlwaysOnTopToggle"
-                              ToolTipService.ToolTip="Keep widget always on top"
-                              Click="AlwaysOnTopToggle_Click"
-                              Padding="6" Height="30" Width="30">
-                    <FontIcon Glyph="&#xE718;" FontSize="12" />
-                </ToggleButton>
-                <Button ToolTipService.ToolTip="Open full ClipVault window"
-                        Click="OpenMainButton_Click"
-                        Padding="6" Height="30" Width="30">
-                    <FontIcon Glyph="&#xE8A7;" FontSize="12" />
-                </Button>
-                <Button ToolTipService.ToolTip="Hide widget (Esc)"
-                        Click="HideButton_Click"
-                        Padding="6" Height="30" Width="30">
-                    <FontIcon Glyph="&#xE711;" FontSize="12" />
-                </Button>
-            </StackPanel>
-        </Grid>
-
-        <!-- Search Box -->
-        <Grid Grid.Row="1" Padding="12,10,12,8">
+            <!-- Compact Search Box -->
             <TextBox x:Name="SearchBox"
-                     PlaceholderText="Search recent clips..."
+                     Grid.Column="0"
+                     Width="210"
+                     Height="26"
+                     MinHeight="26"
+                     Padding="8,3,8,3"
+                     FontSize="12"
+                     VerticalAlignment="Center"
+                     PlaceholderText="Search..."
                      TextChanged="SearchBox_TextChanged"
                      KeyDown="SearchBox_KeyDown" />
+
+            <!-- Empty draggable spacer in Grid.Column="1" -->
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                <ToggleButton x:Name="AlwaysOnTopToggle"
+                              ToolTipService.ToolTip="Always on top"
+                              Click="AlwaysOnTopToggle_Click"
+                              Background="Transparent" BorderThickness="0"
+                              Padding="4" Height="26" Width="26">
+                    <FontIcon Glyph="&#xE718;" FontSize="11" />
+                </ToggleButton>
+                <Button ToolTipService.ToolTip="Open full window"
+                        Click="OpenMainButton_Click"
+                        Background="Transparent" BorderThickness="0"
+                        Padding="4" Height="26" Width="26">
+                    <FontIcon Glyph="&#xE8A7;" FontSize="11" />
+                </Button>
+                <Button ToolTipService.ToolTip="Hide (Esc)"
+                        Click="HideButton_Click"
+                        Background="Transparent" BorderThickness="0"
+                        Padding="4" Height="26" Width="26">
+                    <FontIcon Glyph="&#xE711;" FontSize="11" />
+                </Button>
+            </StackPanel>
         </Grid>
 
         <!-- Recent Items -->
         <ListView x:Name="ItemsList"
-                  Grid.Row="2"
-                  Padding="8,0,8,8"
+                  Grid.Row="1"
+                  Padding="8,6,8,6"
                   SelectionMode="None"
                   IsItemClickEnabled="True"
                   ItemClick="ItemsList_ItemClick">
@@ -125,7 +130,7 @@
         </ListView>
 
         <!-- Footer status -->
-        <Border Grid.Row="3" Padding="12,6" Background="{ThemeResource LayerFillColorDefaultBrush}"
+        <Border Grid.Row="2" Padding="10,5" Background="{ThemeResource LayerFillColorDefaultBrush}"
                 BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,1,0,0">
             <Grid>
                 <TextBlock x:Name="StatusText" Text="Click any item (or press Enter) to paste directly" FontSize="11"

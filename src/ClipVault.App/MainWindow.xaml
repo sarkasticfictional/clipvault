@@ -9,91 +9,82 @@
 
     <Grid x:Name="RootGrid" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
         <Grid.RowDefinitions>
-            <RowDefinition Height="48" />
+            <RowDefinition Height="40" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
-            <RowDefinition Height="32" />
+            <RowDefinition Height="28" />
         </Grid.RowDefinitions>
 
-        <!-- A. HEADER / CUSTOM TITLE BAR -->
-        <Grid x:Name="AppTitleBar" Grid.Row="0" Padding="16,0,152,0">
+        <!-- MINIMAL COMBINED TAB & SEARCH BAR (no logo/name, compact search) -->
+        <Grid x:Name="AppTitleBar" Grid.Row="0" Padding="10,0,144,0" ColumnSpacing="8">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <!-- Logo & Name -->
-            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                <Image Source="ms-appx:///Assets/ClipVault.png" Width="22" Height="22" />
-                <TextBlock Text="ClipVault" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
-            </StackPanel>
-
-            <!-- Global Search Bar -->
-            <AutoSuggestBox x:Name="GlobalSearchBox"
-                            Grid.Column="1"
-                            PlaceholderText="Search clipboard history, URLs, files, OCR text, tags..."
-                            QueryIcon="Find"
-                            MaxWidth="460"
-                            HorizontalAlignment="Stretch"
-                            VerticalAlignment="Center"
-                            Margin="24,0,16,0"
-                            TextChanged="GlobalSearchBox_TextChanged" />
-
-            <!-- Header Quick Actions -->
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                <ToggleButton x:Name="MonitoringPill"
-                              Height="32" Padding="10,0"
-                              Click="MonitoringPill_Click"
-                              ToolTipService.ToolTip="Pause or resume clipboard monitoring">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <FontIcon x:Name="MonitoringIcon" Glyph="&#xE769;" FontSize="12" />
-                        <TextBlock x:Name="MonitoringLabel" Text="Monitoring" FontSize="12" />
+            <!-- Compact Navigation Tabs -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                <ToggleButton x:Name="NavHistoryBtn" IsChecked="True" Click="NavHistoryBtn_Click"
+                              Padding="10,4" Height="28" FontSize="12"
+                              Background="Transparent" BorderThickness="0">
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <FontIcon Glyph="&#xE81C;" FontSize="12" />
+                        <TextBlock Text="History" />
                     </StackPanel>
                 </ToggleButton>
-
-                <Button Height="32" Padding="10,0"
-                        Click="OpenWidgetHeaderBtn_Click"
-                        ToolTipService.ToolTip="Open floating quick widget">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <FontIcon Glyph="&#xE8A7;" FontSize="12" />
-                        <TextBlock Text="Widget" FontSize="12" />
+                <ToggleButton x:Name="NavSnippetsBtn" Click="NavSnippetsBtn_Click"
+                              Padding="10,4" Height="28" FontSize="12"
+                              Background="Transparent" BorderThickness="0">
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <FontIcon Glyph="&#xE943;" FontSize="12" />
+                        <TextBlock Text="Snippets" />
                     </StackPanel>
-                </Button>
+                </ToggleButton>
+                <ToggleButton x:Name="NavSettingsBtn" Click="NavSettingsBtn_Click"
+                              Padding="10,4" Height="28" FontSize="12"
+                              Background="Transparent" BorderThickness="0">
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <FontIcon Glyph="&#xE713;" FontSize="12" />
+                        <TextBlock Text="Settings" />
+                    </StackPanel>
+                </ToggleButton>
+            </StackPanel>
 
-                <Button Height="32" Width="34" Padding="0"
-                        Click="SettingsHeaderBtn_Click"
-                        ToolTipService.ToolTip="Settings">
-                    <FontIcon Glyph="&#xE713;" FontSize="14" />
+            <!-- Compact Search Bar -->
+            <AutoSuggestBox x:Name="GlobalSearchBox"
+                            Grid.Column="1"
+                            PlaceholderText="Search..."
+                            QueryIcon="Find"
+                            Width="220"
+                            Height="28"
+                            MinHeight="28"
+                            FontSize="12"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            TextChanged="GlobalSearchBox_TextChanged" />
+
+            <!-- Minimal Icon Actions -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                <ToggleButton x:Name="MonitoringPill"
+                              Height="28" Width="28" Padding="0"
+                              Background="Transparent" BorderThickness="0"
+                              Click="MonitoringPill_Click"
+                              ToolTipService.ToolTip="Monitoring active (click to pause)">
+                    <FontIcon x:Name="MonitoringIcon" Glyph="&#xE769;" FontSize="12" />
+                </ToggleButton>
+
+                <Button Height="28" Width="28" Padding="0"
+                        Background="Transparent" BorderThickness="0"
+                        Click="OpenWidgetHeaderBtn_Click"
+                        ToolTipService.ToolTip="Open floating widget">
+                    <FontIcon Glyph="&#xE8A7;" FontSize="12" />
                 </Button>
             </StackPanel>
         </Grid>
 
-        <!-- NAVIGATION BAR & BANNERS -->
-        <StackPanel Grid.Row="1" Padding="16,4,16,0" Spacing="8">
-            <Grid>
-                <StackPanel Orientation="Horizontal" Spacing="6">
-                    <ToggleButton x:Name="NavHistoryBtn" IsChecked="True" Click="NavHistoryBtn_Click" Padding="14,6">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE81C;" FontSize="14" />
-                            <TextBlock Text="Clipboard History" FontWeight="SemiBold" />
-                        </StackPanel>
-                    </ToggleButton>
-                    <ToggleButton x:Name="NavSnippetsBtn" Click="NavSnippetsBtn_Click" Padding="14,6">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE943;" FontSize="14" />
-                            <TextBlock Text="Snippet Studio" FontWeight="SemiBold" />
-                        </StackPanel>
-                    </ToggleButton>
-                    <ToggleButton x:Name="NavSettingsBtn" Click="NavSettingsBtn_Click" Padding="14,6">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE713;" FontSize="14" />
-                            <TextBlock Text="Settings" FontWeight="SemiBold" />
-                        </StackPanel>
-                    </ToggleButton>
-                </StackPanel>
-            </Grid>
-
+        <!-- BANNERS (only shown when needed) -->
+        <StackPanel Grid.Row="1" Padding="14,0,14,0" Spacing="6">
             <!-- Shortcut Conflict / Recovery InfoBar -->
             <InfoBar x:Name="AlertInfoBar" IsOpen="False" Severity="Warning">
                 <InfoBar.ActionButton>

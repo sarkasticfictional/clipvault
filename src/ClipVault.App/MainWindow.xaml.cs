@@ -100,7 +100,7 @@ public sealed partial class MainWindow : Window
         bool paused = App.CurrentApp.ClipboardMonitor.IsPaused || !App.CurrentApp.HistoryStore.Settings.MonitoringEnabled;
         MonitoringPill.IsChecked = paused;
         MonitoringIcon.Glyph = paused ? "\uE768" : "\uE769";
-        MonitoringLabel.Text = paused ? "Paused" : "Monitoring";
+        ToolTipService.SetToolTip(MonitoringPill, paused ? "Monitoring paused (click to resume)" : "Monitoring active (click to pause)");
     }
 
     private void SyncAlerts()
