@@ -128,7 +128,7 @@
         <Border Grid.Row="3" Padding="12,6" Background="{ThemeResource LayerFillColorDefaultBrush}"
                 BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,1,0,0">
             <Grid>
-                <TextBlock x:Name="StatusText" Text="Click any item to copy" FontSize="11"
+                <TextBlock x:Name="StatusText" Text="Click any item (or press Enter) to paste directly" FontSize="11"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
                 <TextBlock x:Name="CountText" HorizontalAlignment="Right" FontSize="11"
                            Foreground="{ThemeResource TextFillColorTertiaryBrush}" VerticalAlignment="Center" />

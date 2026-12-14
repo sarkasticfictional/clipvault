@@ -22,8 +22,16 @@ internal static class Program
 
             var markerFile = Path.Combine(runtimeDir, ".ready");
             var appExePath = Path.Combine(runtimeDir, TargetExeName);
+            var selfPath = Environment.ProcessPath;
+            var buildStamp = !string.IsNullOrEmpty(selfPath) && File.Exists(selfPath)
+                ? $"{AppVersion}|{File.GetLastWriteTimeUtc(selfPath).Ticks}|{new FileInfo(selfPath).Length}"
+                : AppVersion;
 
-            if (!File.Exists(markerFile) || !File.Exists(appExePath))
+            bool needsExtract = !File.Exists(markerFile) ||
+                                !File.Exists(appExePath) ||
+                                !string.Equals(File.ReadAllText(markerFile).Trim(), buildStamp, StringComparison.Ordinal);
+
+            if (needsExtract)
             {
                 using var payloadStream = OpenPayloadStream();
                 if (payloadStream == null)
@@ -43,7 +51,7 @@ internal static class Program
                 {
                     archive.ExtractToDirectory(runtimeDir, overwriteFiles: true);
                 }
-                File.WriteAllText(markerFile, AppVersion);
+                File.WriteAllText(markerFile, buildStamp);
             }
 
             LaunchApp(appExePath, runtimeDir, args);

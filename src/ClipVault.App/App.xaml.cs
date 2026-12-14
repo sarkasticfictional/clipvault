@@ -136,6 +136,14 @@ public partial class App : Application
 
     public void ToggleFloatingWidget()
     {
+        // Capture the active external app window BEFORE creating or showing the widget
+        if (WidgetWin == null || !WidgetWin.IsVisible)
+        {
+            ClipboardWriter.CaptureExternalForegroundWindow(
+                MainWin?.Hwnd ?? IntPtr.Zero,
+                WidgetWin?.Hwnd ?? IntPtr.Zero);
+        }
+
         if (WidgetWin == null)
         {
             WidgetWin = new FloatingWidgetWindow();
@@ -148,9 +156,6 @@ public partial class App : Application
         }
         else
         {
-            ClipboardWriter.CaptureExternalForegroundWindow(
-                MainWin?.Hwnd ?? IntPtr.Zero,
-                WidgetWin.Hwnd);
             WidgetWin.ShowWidget();
         }
     }

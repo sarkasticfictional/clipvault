@@ -211,12 +211,24 @@ public sealed partial class FloatingWidgetWindow : Window
 
     private void SearchBox_TextChanged(object sender, TextChangedEventArgs e) => RefreshItems();
 
-    private void SearchBox_KeyDown(object sender, KeyRoutedEventArgs e)
+    private async void SearchBox_KeyDown(object sender, KeyRoutedEventArgs e)
     {
         if (e.Key == VirtualKey.Escape)
         {
             HideWidget();
             e.Handled = true;
+        }
+        else if (e.Key == VirtualKey.Enter)
+        {
+            if (ItemsList.ItemsSource is IEnumerable<ClipboardItemViewModel> list)
+            {
+                var first = list.FirstOrDefault();
+                if (first != null)
+                {
+                    e.Handled = true;
+                    await PasteOrCopyItemAsync(first.Item);
+                }
+            }
         }
     }
 
@@ -224,7 +236,24 @@ public sealed partial class FloatingWidgetWindow : Window
     {
         if (e.ClickedItem is ClipboardItemViewModel vm)
         {
-            await CopyAndOptionallyHideAsync(vm.Item);
+            await PasteOrCopyItemAsync(vm.Item);
+        }
+    }
+
+    private async Task PasteOrCopyItemAsync(ClipboardItem item)
+    {
+        if (App.CurrentApp.HistoryStore.Settings.EnablePasteNow)
+        {
+            StatusText.Text = "Pasting…";
+            bool pasted = await App.CurrentApp.ClipboardWriter.PasteNowAsync(item, HideWidget);
+            if (!pasted)
+            {
+                StatusText.Text = "Copied to clipboard";
+            }
+        }
+        else
+        {
+            await CopyAndOptionallyHideAsync(item);
         }
     }
 
