@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="ClipVault.App.Views.SettingsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer Padding="0,0,12,24">
+        <StackPanel Spacing="18" MaxWidth="820" HorizontalAlignment="Left">
+
+            <StackPanel>
+                <TextBlock Text="Settings" FontSize="22" FontWeight="SemiBold" />
+                <TextBlock Text="Configure ClipVault behavior, shortcuts, storage retention, and privacy. All settings are saved locally."
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="13" />
+            </StackPanel>
+
+            <!-- GENERAL -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="18">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="General" FontSize="16" FontWeight="SemiBold" />
+
+                    <ToggleSwitch x:Name="LaunchAtStartupToggle"
+                                  Header="Launch ClipVault at Windows startup"
+                                  OnContent="Enabled (current user, no admin required)"
+                                  OffContent="Disabled"
+                                  Toggled="SettingToggle_Changed" />
+
+                    <ToggleSwitch x:Name="MinimizeToTrayToggle"
+                                  Header="Minimize to system tray when closing main window"
+                                  OnContent="Keep running in tray"
+                                  OffContent="Exit when closing window"
+                                  Toggled="SettingToggle_Changed" />
+
+                    <ToggleSwitch x:Name="StartMinimizedToggle"
+                                  Header="Start minimized in system tray"
+                                  Toggled="SettingToggle_Changed" />
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Application Theme" FontWeight="SemiBold" FontSize="13" />
+                        <ComboBox x:Name="ThemeCombo" MinWidth="220" SelectionChanged="ThemeCombo_SelectionChanged">
+                            <ComboBoxItem Content="Follow Windows System Theme" Tag="System" />
+                            <ComboBoxItem Content="Light Mode" Tag="Light" />
+                            <ComboBoxItem Content="Dark Mode" Tag="Dark" />
+                        </ComboBox>
+                    </StackPanel>
+
+                    <ToggleSwitch x:Name="WidgetAlwaysOnTopToggle"
+                                  Header="Floating widget always on top"
+                                  Toggled="SettingToggle_Changed" />
+
+                    <ToggleSwitch x:Name="WidgetHideOnCopyToggle"
+                                  Header="Hide floating widget automatically after copying"
+                                  Toggled="SettingToggle_Changed" />
+
+                    <ToggleSwitch x:Name="EnablePasteNowToggle"
+                                  Header="Enable Paste Now (pastes into previously focused app)"
+                                  Toggled="SettingToggle_Changed" />
+                </StackPanel>
+            </Border>
+
+            <!-- SHORTCUTS -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="18">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Global Keyboard Shortcuts" FontSize="16" FontWeight="SemiBold" />
+                    <TextBlock Text="Global shortcuts work even while another application is active. Windows reserves Alt + Space for window menus on some systems; if a conflict occurs, pick an alternative below."
+                               TextWrapping="Wrap" FontSize="12"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                    <!-- Widget Shortcut -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Open / Hide Floating Widget" FontWeight="SemiBold" FontSize="13" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBox x:Name="WidgetShortcutBox" IsReadOnly="True" MinWidth="180" />
+                            <Button x:Name="RecordWidgetShortcutBtn" Content="Change Shortcut" Click="RecordWidgetShortcutBtn_Click" />
+                            <Button Content="Alt + Space" Click="SetWidgetAltSpace_Click" />
+                            <Button Content="Alt + Shift + V" Click="SetWidgetAltShiftV_Click" />
+                            <Button Content="Ctrl + Alt + V" Click="SetWidgetCtrlAltV_Click" />
+                        </StackPanel>
+                        <InfoBar x:Name="WidgetShortcutInfoBar" IsOpen="False" IsClosable="False" />
+                    </StackPanel>
+
+                    <!-- Main Window Shortcut -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Open Main ClipVault Window" FontWeight="SemiBold" FontSize="13" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBox x:Name="MainShortcutBox" IsReadOnly="True" MinWidth="180" />
+                            <Button x:Name="RecordMainShortcutBtn" Content="Change Shortcut" Click="RecordMainShortcutBtn_Click" />
+                            <Button Content="Ctrl + Shift + V" Click="SetMainCtrlShiftV_Click" />
+                        </StackPanel>
+                        <InfoBar x:Name="MainShortcutInfoBar" IsOpen="False" IsClosable="False" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- CLIPBOARD -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="18">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Clipboard Monitoring" FontSize="16" FontWeight="SemiBold" />
+
+                    <ToggleSwitch x:Name="MonitoringEnabledToggle"
+                                  Header="Enable background clipboard monitoring"
+                                  Toggled="SettingToggle_Changed" />
+
+                    <ToggleSwitch x:Name="DetectDuplicatesToggle"
+                                  Header="Avoid duplicate entries (moves existing duplicate to top)"
+                                  Toggled="SettingToggle_Changed" />
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Supported Clipboard Formats" FontWeight="SemiBold" FontSize="13" />
+                        <StackPanel Orientation="Horizontal" Spacing="16">
+                            <CheckBox x:Name="CaptureTextCheck" Content="Plain Text" Click="FormatCheck_Click" />
+                            <CheckBox x:Name="CaptureUrlsCheck" Content="URLs" Click="FormatCheck_Click" />
+                            <CheckBox x:Name="CaptureCodeCheck" Content="Code Snippets" Click="FormatCheck_Click" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="16">
+                            <CheckBox x:Name="CaptureHtmlCheck" Content="HTML" Click="FormatCheck_Click" />
+                            <CheckBox x:Name="CaptureImagesCheck" Content="Images" Click="FormatCheck_Click" />
+                            <CheckBox x:Name="CaptureFilesCheck" Content="Copied Files" Click="FormatCheck_Click" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Excluded Applications (process names without .exe)" FontWeight="SemiBold" FontSize="13" />
+                        <TextBlock Text="ClipVault will not capture clipboard items copied while any excluded application is in focus."
+                                   FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBox x:Name="NewExcludedAppBox" PlaceholderText="e.g., KeePassXC, 1Password, Bitwarden" MinWidth="260" />
+                            <Button Content="Add Exclusion" Click="AddExcludedApp_Click" />
+                        </StackPanel>
+                        <ListView x:Name="ExcludedAppsList" MaxHeight="160" SelectionMode="None" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- STORAGE -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="18">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Storage &amp; Expiration" FontSize="16" FontWeight="SemiBold" />
+
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Automatic History Expiration" FontWeight="SemiBold" FontSize="13" />
+                            <ComboBox x:Name="ExpirationCombo" MinWidth="200" SelectionChanged="ExpirationCombo_SelectionChanged">
+                                <ComboBoxItem Content="Never expire (Unlimited)" Tag="Never" />
+                                <ComboBoxItem Content="1 day" Tag="Days1" />
+                                <ComboBoxItem Content="7 days" Tag="Days7" />
+                                <ComboBoxItem Content="30 days" Tag="Days30" />
+                                <ComboBoxItem Content="90 days" Tag="Days90" />
+                                <ComboBoxItem Content="180 days" Tag="Days180" />
+                                <ComboBoxItem Content="Custom duration (days)" Tag="Custom" />
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel x:Name="CustomDaysPanel" Spacing="4" Visibility="Collapsed">
+                            <TextBlock Text="Custom Days" FontWeight="SemiBold" FontSize="13" />
+                            <NumberBox x:Name="CustomDaysBox" Minimum="1" Maximum="3650" SpinButtonPlacementMode="Inline"
+                                       ValueChanged="CustomDaysBox_ValueChanged" MinWidth="130" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <ToggleSwitch x:Name="ProtectPinnedToggle"
+                                  Header="Protect pinned items from automatic expiration"
+                                  Toggled="SettingToggle_Changed" />
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Image Storage Limit (MB, 0 = Unlimited)" FontWeight="SemiBold" FontSize="13" />
+                        <NumberBox x:Name="MaxImageStorageBox" Minimum="0" Maximum="50000" SpinButtonPlacementMode="Inline"
+                                   ValueChanged="MaxImageStorageBox_ValueChanged" Width="180" HorizontalAlignment="Left" />
+                    </StackPanel>
+
+                    <!-- Storage Usage Summary -->
+                    <Border Background="{ThemeResource SubtleFillColorSecondaryBrush}" CornerRadius="6" Padding="12">
+                        <StackPanel Spacing="4">
+                            <TextBlock x:Name="StorageSummaryText" FontWeight="SemiBold" FontSize="13" />
+                            <TextBlock x:Name="StorageBreakdownText" FontSize="12"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                            <TextBlock x:Name="StoragePathText" FontSize="11"
+                                       Foreground="{ThemeResource TextFillColorTertiaryBrush}" IsTextSelectionEnabled="True" />
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="Open Data Folder" Click="OpenDataFolder_Click" />
+                        <Button Content="Backup Now" Click="BackupNow_Click" />
+                        <Button Content="Restore Backup" Click="RestoreBackup_Click" />
+                        <Button Content="Export JSON" Click="ExportHistory_Click" />
+                        <Button Content="Import JSON" Click="ImportHistory_Click" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="Clear Unpinned History" Click="ClearUnpinned_Click" />
+                        <Button Content="Clear All History" Click="ClearAll_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- PRIVACY -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="18">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Privacy &amp; Security" FontSize="16" FontWeight="SemiBold" />
+
+                    <InfoBar IsOpen="True" IsClosable="False" Severity="Informational"
+                             Title="Local-Only Privacy Notice"
+                             Message="Clipboard history can contain sensitive data such as passwords or private messages. ClipVault stores all data exclusively on this PC with zero cloud syncing, zero telemetry, and zero network requests. Password managers cannot always be detected automatically — add them to Excluded Applications or pause monitoring when copying sensitive secrets." />
+
+                    <ToggleSwitch x:Name="PauseMonitoringToggle"
+                                  Header="Pause clipboard monitoring temporarily"
+                                  OnContent="Paused"
+                                  OffContent="Active"
+                                  Toggled="PauseMonitoringToggle_Toggled" />
+
+                    <ToggleSwitch x:Name="DisableImageRecordingToggle"
+                                  Header="Disable image recording"
+                                  Toggled="SettingToggle_Changed" />
+
+                    <ToggleSwitch x:Name="SecureOverwriteToggle"
+                                  Header="Best-effort zero-overwrite before deleting local files"
+                                  OnContent="Enabled (note: SSD wear-leveling prevents guaranteeing forensic erasure)"
+                                  OffContent="Standard Windows delete"
+                                  Toggled="SettingToggle_Changed" />
+
+                    <Button Content="Clear Last 15 Minutes of History (Sensitive Quick Clear)" Click="ClearRecentSensitive_Click" />
+                </StackPanel>
+            </Border>
+
+            <!-- ABOUT -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="18">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="About ClipVault" FontSize="16" FontWeight="SemiBold" />
+                    <TextBlock Text="ClipVault v1.0.0 — Personal Offline Windows Clipboard Manager" FontWeight="SemiBold" FontSize="13" />
+                    <TextBlock Text="Built with C#, .NET 10, WinUI 3 (Windows App SDK 1.7), and native Win32 clipboard APIs."
+                               FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Text="100% local file-based storage (JSON + local media). No cloud accounts, no subscriptions, no telemetry."
+                               FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

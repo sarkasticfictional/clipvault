@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <AssemblyName>ClipVault</AssemblyName>
+    <ApplicationIcon>..\ClipVault.App\Assets\ClipVault.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Product>ClipVault</Product>
+    <Description>Single-file standalone launcher for ClipVault</Description>
+  </PropertyGroup>
+
+  <ItemGroup Condition="Exists('payload\ClipVault-Payload.zip')">
+    <EmbeddedResource Include="payload\ClipVault-Payload.zip" LogicalName="ClipVault.Payload.zip" />
+  </ItemGroup>
+</Project>

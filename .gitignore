@@ -1,0 +1,20 @@
+# Build outputs
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+.dotnet/
+
+# Generated distribution binaries & packages (build via scripts/build-distribution.ps1)
+ClipVault-Distribution/
+src/ClipVault.Installer/payload/
+src/ClipVault.Launcher/payload/
+ClipVault.exe
+
+# Local personal data (never commit)
+history/
+images/
+backups/
+*.tmp

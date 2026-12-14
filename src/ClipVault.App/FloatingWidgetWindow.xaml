@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="ClipVault.App.FloatingWidgetWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:ClipVault.App.Models"
+    Title="ClipVault Quick Widget">
+
+    <Grid x:Name="RootGrid" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Custom Draggable Header -->
+        <Grid x:Name="DragHeader" Grid.Row="0" Padding="12,0,8,0" Background="{ThemeResource LayerFillColorDefaultBrush}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <FontIcon Glyph="&#xE77F;" FontSize="15" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                <TextBlock Text="ClipVault" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                <ToggleButton x:Name="AlwaysOnTopToggle"
+                              ToolTipService.ToolTip="Keep widget always on top"
+                              Click="AlwaysOnTopToggle_Click"
+                              Padding="6" Height="30" Width="30">
+                    <FontIcon Glyph="&#xE718;" FontSize="12" />
+                </ToggleButton>
+                <Button ToolTipService.ToolTip="Open full ClipVault window"
+                        Click="OpenMainButton_Click"
+                        Padding="6" Height="30" Width="30">
+                    <FontIcon Glyph="&#xE8A7;" FontSize="12" />
+                </Button>
+                <Button ToolTipService.ToolTip="Hide widget (Esc)"
+                        Click="HideButton_Click"
+                        Padding="6" Height="30" Width="30">
+                    <FontIcon Glyph="&#xE711;" FontSize="12" />
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- Search Box -->
+        <Grid Grid.Row="1" Padding="12,10,12,8">
+            <TextBox x:Name="SearchBox"
+                     PlaceholderText="Search recent clips..."
+                     TextChanged="SearchBox_TextChanged"
+                     KeyDown="SearchBox_KeyDown" />
+        </Grid>
+
+        <!-- Recent Items -->
+        <ListView x:Name="ItemsList"
+                  Grid.Row="2"
+                  Padding="8,0,8,8"
+                  SelectionMode="None"
+                  IsItemClickEnabled="True"
+                  ItemClick="ItemsList_ItemClick">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="Padding" Value="0" />
+                    <Setter Property="Margin" Value="0,0,0,6" />
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:ClipboardItemViewModel">
+                    <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="10,8">
+                        <Grid RowSpacing="4">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <FontIcon Glyph="{x:Bind TypeGlyph}" FontSize="13" Margin="0,0,8,0"
+                                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                <TextBlock Grid.Column="1" Text="{x:Bind Title}"
+                                           FontWeight="SemiBold" FontSize="13"
+                                           TextTrimming="CharacterEllipsis" MaxLines="1" />
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4">
+                                    <Button Tag="{x:Bind Id}" Click="QuickCopy_Click"
+                                            ToolTipService.ToolTip="Copy to clipboard"
+                                            Padding="5" Height="26" Width="26">
+                                        <FontIcon Glyph="&#xE8C8;" FontSize="11" />
+                                    </Button>
+                                    <Button Tag="{x:Bind Id}" Click="QuickPaste_Click"
+                                            ToolTipService.ToolTip="Paste into previous app"
+                                            Padding="5" Height="26" Width="26">
+                                        <FontIcon Glyph="&#xE77F;" FontSize="11" />
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+
+                            <TextBlock Grid.Row="1"
+                                       Text="{x:Bind PreviewText}"
+                                       Visibility="{x:Bind TextPreviewVisibility}"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       FontSize="12" MaxLines="2" TextTrimming="CharacterEllipsis" />
+
+                            <Image Grid.Row="1"
+                                   Source="{x:Bind ThumbnailImage}"
+                                   Visibility="{x:Bind ImageVisibility}"
+                                   MaxHeight="90" Stretch="Uniform" HorizontalAlignment="Left" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <!-- Footer status -->
+        <Border Grid.Row="3" Padding="12,6" Background="{ThemeResource LayerFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,1,0,0">
+            <Grid>
+                <TextBlock x:Name="StatusText" Text="Click any item to copy" FontSize="11"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
+                <TextBlock x:Name="CountText" HorizontalAlignment="Right" FontSize="11"
+                           Foreground="{ThemeResource TextFillColorTertiaryBrush}" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
