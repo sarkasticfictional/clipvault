@@ -41,8 +41,8 @@ public sealed partial class MainWindow : Window
             _appWindow.SetIcon(iconPath);
         }
 
-        ExtendsContentIntoTitleBar = true;
-        SetTitleBar(AppTitleBar);
+        // Use standard native Windows title bar and caption buttons
+        ExtendsContentIntoTitleBar = false;
         TrySetBackdrop();
 
         _appWindow.Closing += OnAppWindowClosing;

@@ -9,22 +9,53 @@
 
     <Grid x:Name="RootGrid" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
         <Grid.RowDefinitions>
-            <RowDefinition Height="40" />
+            <RowDefinition Height="42" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="28" />
         </Grid.RowDefinitions>
 
-        <!-- MINIMAL COMBINED TAB & SEARCH BAR (no logo/name, compact search) -->
-        <Grid x:Name="AppTitleBar" Grid.Row="0" Padding="10,0,144,0" ColumnSpacing="8">
+        <!-- MINIMAL TOOLBAR: Left = Search + Pause + Floating Widget | Right = History + Snippets + Settings -->
+        <Grid Grid.Row="0" Padding="12,0,12,0" ColumnSpacing="8"
+              Background="{ThemeResource LayerFillColorDefaultBrush}"
+              BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+              BorderThickness="0,0,0,1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <!-- Compact Navigation Tabs -->
-            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+            <!-- Left: Compact Search Bar + Pause + Floating Widget -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                <AutoSuggestBox x:Name="GlobalSearchBox"
+                                PlaceholderText="Search..."
+                                QueryIcon="Find"
+                                Width="220"
+                                Height="28"
+                                MinHeight="28"
+                                FontSize="12"
+                                VerticalAlignment="Center"
+                                TextChanged="GlobalSearchBox_TextChanged" />
+
+                <ToggleButton x:Name="MonitoringPill"
+                              Height="28" Width="28" Padding="0"
+                              Background="Transparent" BorderThickness="0"
+                              Click="MonitoringPill_Click"
+                              ToolTipService.ToolTip="Monitoring active (click to pause)">
+                    <FontIcon x:Name="MonitoringIcon" Glyph="&#xE769;" FontSize="12" />
+                </ToggleButton>
+
+                <Button Height="28" Width="28" Padding="0"
+                        Background="Transparent" BorderThickness="0"
+                        Click="OpenWidgetHeaderBtn_Click"
+                        ToolTipService.ToolTip="Open floating widget">
+                    <FontIcon Glyph="&#xE8A7;" FontSize="12" />
+                </Button>
+            </StackPanel>
+
+            <!-- Right: History, Snippets, Settings -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
                 <ToggleButton x:Name="NavHistoryBtn" IsChecked="True" Click="NavHistoryBtn_Click"
                               Padding="10,4" Height="28" FontSize="12"
                               Background="Transparent" BorderThickness="0">
@@ -49,37 +80,6 @@
                         <TextBlock Text="Settings" />
                     </StackPanel>
                 </ToggleButton>
-            </StackPanel>
-
-            <!-- Compact Search Bar -->
-            <AutoSuggestBox x:Name="GlobalSearchBox"
-                            Grid.Column="1"
-                            PlaceholderText="Search..."
-                            QueryIcon="Find"
-                            Width="220"
-                            Height="28"
-                            MinHeight="28"
-                            FontSize="12"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Center"
-                            TextChanged="GlobalSearchBox_TextChanged" />
-
-            <!-- Minimal Icon Actions -->
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
-                <ToggleButton x:Name="MonitoringPill"
-                              Height="28" Width="28" Padding="0"
-                              Background="Transparent" BorderThickness="0"
-                              Click="MonitoringPill_Click"
-                              ToolTipService.ToolTip="Monitoring active (click to pause)">
-                    <FontIcon x:Name="MonitoringIcon" Glyph="&#xE769;" FontSize="12" />
-                </ToggleButton>
-
-                <Button Height="28" Width="28" Padding="0"
-                        Background="Transparent" BorderThickness="0"
-                        Click="OpenWidgetHeaderBtn_Click"
-                        ToolTipService.ToolTip="Open floating widget">
-                    <FontIcon Glyph="&#xE8A7;" FontSize="12" />
-                </Button>
             </StackPanel>
         </Grid>
 
