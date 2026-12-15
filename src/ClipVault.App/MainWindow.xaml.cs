@@ -1,4 +1,5 @@
 using ClipVault.App.Models;
+using ClipVault.App.Native;
 using ClipVault.Core.Models;
 using ClipVault.Core.Services;
 using ClipVault.Core.Storage;
@@ -12,6 +13,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.Graphics;
 using Windows.Storage.Pickers;
+using Windows.UI;
 using WinRT.Interop;
 
 namespace ClipVault.App;
@@ -43,7 +45,16 @@ public sealed partial class MainWindow : Window
 
         // Use standard native Windows title bar and caption buttons
         ExtendsContentIntoTitleBar = false;
+        if (_appWindow.Presenter is OverlappedPresenter presenter)
+        {
+            presenter.IsMinimizable = true;
+            presenter.IsMaximizable = true;
+            presenter.IsResizable = true;
+            presenter.SetBorderAndTitleBar(true, true);
+        }
+        RootGrid.ActualThemeChanged += (_, _) => UpdateTitleBarColors();
         TrySetBackdrop();
+        UpdateTitleBarColors();
 
         _appWindow.Closing += OnAppWindowClosing;
 
@@ -79,6 +90,55 @@ public sealed partial class MainWindow : Window
     public void ApplyTheme(ElementTheme theme)
     {
         RootGrid.RequestedTheme = theme;
+        UpdateTitleBarColors();
+    }
+
+    private void UpdateTitleBarColors()
+    {
+        bool isDark = RootGrid.ActualTheme == ElementTheme.Dark;
+        int darkAttr = isDark ? 1 : 0;
+        try
+        {
+            NativeMethods.DwmSetWindowAttribute(Hwnd, NativeMethods.DWMWA_USE_IMMERSIVE_DARK_MODE, ref darkAttr, sizeof(int));
+        }
+        catch { }
+
+        if (!AppWindowTitleBar.IsCustomizationSupported()) return;
+
+        var tb = _appWindow.TitleBar;
+        if (isDark)
+        {
+            var bg = Color.FromArgb(255, 32, 32, 32);
+            tb.BackgroundColor = bg;
+            tb.InactiveBackgroundColor = bg;
+            tb.ForegroundColor = Colors.White;
+            tb.InactiveForegroundColor = Color.FromArgb(255, 160, 160, 160);
+            tb.ButtonBackgroundColor = bg;
+            tb.ButtonForegroundColor = Colors.White;
+            tb.ButtonHoverBackgroundColor = Color.FromArgb(255, 58, 58, 58);
+            tb.ButtonHoverForegroundColor = Colors.White;
+            tb.ButtonPressedBackgroundColor = Color.FromArgb(255, 76, 76, 76);
+            tb.ButtonPressedForegroundColor = Colors.White;
+            tb.ButtonInactiveBackgroundColor = bg;
+            tb.ButtonInactiveForegroundColor = Color.FromArgb(255, 160, 160, 160);
+        }
+        else
+        {
+            var bg = Color.FromArgb(255, 243, 243, 243);
+            var fg = Color.FromArgb(255, 25, 25, 25);
+            tb.BackgroundColor = bg;
+            tb.InactiveBackgroundColor = bg;
+            tb.ForegroundColor = fg;
+            tb.InactiveForegroundColor = Color.FromArgb(255, 110, 110, 110);
+            tb.ButtonBackgroundColor = bg;
+            tb.ButtonForegroundColor = fg;
+            tb.ButtonHoverBackgroundColor = Color.FromArgb(255, 224, 224, 224);
+            tb.ButtonHoverForegroundColor = Colors.Black;
+            tb.ButtonPressedBackgroundColor = Color.FromArgb(255, 204, 204, 204);
+            tb.ButtonPressedForegroundColor = Colors.Black;
+            tb.ButtonInactiveBackgroundColor = bg;
+            tb.ButtonInactiveForegroundColor = Color.FromArgb(255, 110, 110, 110);
+        }
     }
 
     public void ShowAndFocus(bool openSettings = false)
@@ -234,7 +294,7 @@ public sealed partial class MainWindow : Window
         await App.CurrentApp.Storage.SaveSettingsAsync(s);
     }
 
-    private void GlobalSearchBox_TextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)
+    private void GlobalSearchBox_TextChanged(object sender, TextChangedEventArgs e)
     {
         if (HistorySection.Visibility == Visibility.Visible)
             RefreshHistoryList();

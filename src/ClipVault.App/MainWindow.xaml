@@ -28,15 +28,15 @@
 
             <!-- Left: Compact Search Bar + Pause + Floating Widget -->
             <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                <AutoSuggestBox x:Name="GlobalSearchBox"
-                                PlaceholderText="Search..."
-                                QueryIcon="Find"
-                                Width="220"
-                                Height="28"
-                                MinHeight="28"
-                                FontSize="12"
-                                VerticalAlignment="Center"
-                                TextChanged="GlobalSearchBox_TextChanged" />
+                <TextBox x:Name="GlobalSearchBox"
+                         PlaceholderText="Search..."
+                         Width="160"
+                         Height="26"
+                         MinHeight="26"
+                         Padding="8,3,8,3"
+                         FontSize="12"
+                         VerticalAlignment="Center"
+                         TextChanged="GlobalSearchBox_TextChanged" />
 
                 <ToggleButton x:Name="MonitoringPill"
                               Height="28" Width="28" Padding="0"

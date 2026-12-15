@@ -1,4 +1,4 @@
-param(
+﻿param(
     [switch]$SkipTests
 )
 
@@ -84,7 +84,7 @@ dotnet publish (Join-Path $repoRoot "src\ClipVault.Launcher\ClipVault.Launcher.c
 if ($LASTEXITCODE -ne 0) { throw "ClipVault.Launcher publish failed." }
 
 Copy-Item -Path (Join-Path $launcherOutDir "ClipVault.exe") -Destination (Join-Path $distRoot "ClipVault.exe") -Force
-Copy-Item -Path (Join-Path $launcherOutDir "ClipVault.exe") -Destination (Join-Path $repoRoot "ClipVault.exe") -Force
+Copy-Item -Path (Join-Path $launcherOutDir "ClipVault.exe") -Destination (Join-Path $repoRoot "installer\ClipVault.exe") -Force
 Remove-Item -Recurse -Force $launcherPayloadDir
 
 # 6. Write distribution documentation & version metadata
