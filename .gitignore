@@ -11,7 +11,7 @@ obj/
 ClipVault-Distribution/
 src/ClipVault.Installer/payload/
 src/ClipVault.Launcher/payload/
-ClipVault.exe
+/ClipVault.exe
 
 # Local personal data (never commit)
 history/
